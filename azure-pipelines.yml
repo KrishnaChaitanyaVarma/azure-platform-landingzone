@@ -20,5 +20,5 @@ steps:
     scriptLocation: 'inlineScript'
     inlineScript: |
       terraform init
-      terraform plan
-      terraform apply -auto-approve
+      terraform plan -lock-timeout=60s
+      terraform apply -lock-timeout=60s -auto-approve
