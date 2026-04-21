@@ -18,6 +18,7 @@ steps:
     azureSubscription: 'azure-sp-terraform'
     scriptType: 'ps'   # PowerShell since you're on Windows
     scriptLocation: 'inlineScript'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
     inlineScript: |
       terraform init
       terraform plan -lock-timeout=60s
