@@ -1,4 +1,5 @@
-resource "azurerm_resource_group" "test" {
-  name     = "rg-test-terraform"
+module "rg" {
+  source   = "../../modules/resource-group"
+  name     = "rg-platform-dev"
   location = "Central India"
 }
