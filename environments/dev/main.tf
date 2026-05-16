@@ -4,7 +4,7 @@ module "policies" {
 
 module "rg" {
   source   = "../../modules/resource-groups"
-  name     = "rg-platform-dev"
+  name     = "rg-platform-dev2"
   location = "Central India"
 
   depends_on = [module.policies]
