@@ -1,5 +1,5 @@
 module "rg" {
-  source   = "../../modules/resource-group"
+  source   = "../../modules/resource-groups"
   name     = "rg-platform-prod"
   location = "Central India"
 }
