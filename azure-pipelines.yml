@@ -14,6 +14,7 @@ stages:
   jobs:
   - job: DevDeploy
     displayName: 'Terraform Dev Deployment'
+    environment: dev   # ✅ LINK TO DEV ENVIRONMENT
     steps:
 
     # Check Terraform
@@ -49,6 +50,7 @@ stages:
   jobs:
   - job: ProdDeploy
     displayName: 'Terraform Prod Deployment'
+    environment: prod   # ✅ LINK TO PROD ENVIRONMENT (ENFORCES APPROVAL)
     steps:
 
     - script: terraform -version
