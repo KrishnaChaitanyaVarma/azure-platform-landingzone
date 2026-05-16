@@ -1,9 +1,11 @@
+module "policies" {
+  source = "../../modules/policies"
+}
+
 module "rg" {
   source   = "../../modules/resource-groups"
   name     = "rg-platform-dev"
   location = "Central India"
-}
 
-module "policies" {
-  source = "../../modules/policies"
+  depends_on = [module.policies]
 }
