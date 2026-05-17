@@ -3,8 +3,8 @@ resource "azurerm_resource_group" "rg" {
   location = var.location
 
   tags = {
-    CostCenter = "IT"
-    Environment = "Dev"
-    Owner = "Chaitanya"
+    CostCenter = var.costcenter
+    Environment = var.environment
+    Owner       = var.owner
   }
 }
