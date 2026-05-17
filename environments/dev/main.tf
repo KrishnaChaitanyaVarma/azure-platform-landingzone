@@ -1,3 +1,9 @@
+module "locks" {
+  source = "../../modules/locks"
+}
+module "rbac" {
+  source = "../../modules/rbac"
+}
 module "finops" {
   source = "../../modules/finops"
 }
