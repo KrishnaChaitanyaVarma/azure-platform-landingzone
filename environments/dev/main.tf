@@ -1,3 +1,6 @@
+module "management_groups" {
+  source = "../../modules/management-groups"
+}
 module "finops" {
   source = "../../modules/finops"
 }
