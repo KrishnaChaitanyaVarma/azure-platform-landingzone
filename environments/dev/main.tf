@@ -1,6 +1,3 @@
-module "management_groups" {
-  source = "../../modules/management-groups"
-}
 module "finops" {
   source = "../../modules/finops"
 }
@@ -18,4 +15,7 @@ module "rg" {
   costcenter   = "IT"
 
   depends_on = [module.policies]
+}
+module "management_groups" {
+  source = "../../modules/management-groups"
 }
