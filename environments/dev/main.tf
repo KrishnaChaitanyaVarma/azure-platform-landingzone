@@ -1,3 +1,6 @@
+module "finops" {
+  source = "../../modules/finops"
+}
 module "policies" {
   source = "../../modules/policies"
 }
