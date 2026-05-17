@@ -17,10 +17,17 @@ stages:
     displayName: 'Terraform Dev Deployment'
     environment: dev
 
+    workspace:
+      clean: all
+
     strategy:
       runOnce:
         deploy:
           steps:
+
+          # Checkout latest repository code
+          - checkout: self
+            clean: true
 
           # Check Terraform installation
           - script: terraform -version
@@ -63,6 +70,9 @@ stages:
               workingDirectory: '$(System.DefaultWorkingDirectory)/environments/dev'
               inlineScript: |
 
+                Write-Host "===== MAIN.TF CONTENT ====="
+                Get-Content main.tf
+
                 # Azure authentication for Terraform
                 $env:ARM_CLIENT_ID = $env:servicePrincipalId
                 $env:ARM_CLIENT_SECRET = $env:servicePrincipalKey
@@ -89,10 +99,17 @@ stages:
     displayName: 'Terraform Prod Deployment'
     environment: prod
 
+    workspace:
+      clean: all
+
     strategy:
       runOnce:
         deploy:
           steps:
+
+          # Checkout latest repository code
+          - checkout: self
+            clean: true
 
           # Check Terraform installation
           - script: terraform -version
@@ -134,6 +151,9 @@ stages:
               scriptLocation: 'inlineScript'
               workingDirectory: '$(System.DefaultWorkingDirectory)/environments/prod'
               inlineScript: |
+
+                Write-Host "===== MAIN.TF CONTENT ====="
+                Get-Content main.tf
 
                 # Azure authentication for Terraform
                 $env:ARM_CLIENT_ID = $env:servicePrincipalId
