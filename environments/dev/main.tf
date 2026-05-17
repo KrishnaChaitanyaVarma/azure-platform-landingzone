@@ -7,5 +7,9 @@ module "rg" {
   name     = "rg-platform-dev"
   location = "Central India"
 
+  environment = "Dev"
+  owner        = "Chaitanya"
+  costcenter   = "IT"
+
   depends_on = [module.policies]
 }
