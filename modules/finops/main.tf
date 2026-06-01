@@ -7,6 +7,10 @@ resource "azurerm_consumption_budget_subscription" "monthly_budget" {
   amount     = 200
   time_grain = "Monthly"
 
+  time_period {
+    start_date = "2026-01-01T00:00:00Z"
+  }
+
   notification {
     enabled        = true
     threshold      = 80
