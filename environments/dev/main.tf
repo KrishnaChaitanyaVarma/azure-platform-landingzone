@@ -25,3 +25,9 @@ module "locks" {
 
   depends_on = [module.rg]
 }
+
+module "rbac" {
+  source = "../../modules/rbac"
+
+  depends_on = [module.rg]
+}
