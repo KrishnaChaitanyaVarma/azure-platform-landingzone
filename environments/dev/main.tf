@@ -1,13 +1,9 @@
-module "policies" {
-  source = "../../modules/policies"
-}
-
-module "management_groups" {
-  source = "../../modules/management-groups"
-}
-
 module "finops" {
   source = "../../modules/finops"
+}
+
+module "policies" {
+  source = "../../modules/policies"
 }
 
 module "rg" {
