@@ -17,3 +17,11 @@ module "rg" {
 
   depends_on = [module.policies]
 }
+
+module "locks" {
+  source = "../../modules/locks"
+
+  resource_group_id = module.rg.resource_group_id
+
+  depends_on = [module.rg]
+}
