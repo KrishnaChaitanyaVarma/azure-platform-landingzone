@@ -8,7 +8,8 @@ resource "azurerm_consumption_budget_subscription" "monthly_budget" {
   time_grain = "Monthly"
 
   time_period {
-    start_date = "2026-01-01T00:00:00Z"
+  start_date = "2026-06-01T00:00:00Z"
+  end_date   = "2027-05-31T23:59:59Z"
   }
 
   notification {
