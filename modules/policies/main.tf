@@ -1,8 +1,4 @@
-# ============================
-# POLICY DEFINITIONS
-# ============================
 
-# Require CostCenter Tag Policy
 resource "azurerm_policy_definition" "require_costcenter_tag" {
   name         = "require-costcenter-tag"
   policy_type  = "Custom"
