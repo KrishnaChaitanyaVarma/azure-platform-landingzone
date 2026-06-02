@@ -1,3 +1,7 @@
+# ============================
+# POLICY DEFINITIONS
+# ============================
+
 # Require CostCenter Tag Policy
 resource "azurerm_policy_definition" "require_costcenter_tag" {
   name         = "require-costcenter-tag"
@@ -36,19 +40,28 @@ resource "azurerm_policy_definition" "allowed_regions" {
   })
 }
 
-# Get current subscription
-data "azurerm_subscription" "current" {}
+# ============================
+# MANAGEMENT GROUP LOOKUP
+# ============================
 
-# Assign CostCenter Tag Policy to subscription
-resource "azurerm_subscription_policy_assignment" "costcenter_assignment" {
+data "azurerm_management_group" "dev" {
+  name = "dev-mg"
+}
+
+# ============================
+# POLICY ASSIGNMENTS
+# ============================
+
+# Assign CostCenter Tag Policy to Dev Management Group
+resource "azurerm_management_group_policy_assignment" "costcenter_assignment" {
   name                 = "require-costcenter-tag"
-  subscription_id      = data.azurerm_subscription.current.id
+  management_group_id  = data.azurerm_management_group.dev.id
   policy_definition_id = azurerm_policy_definition.require_costcenter_tag.id
 }
 
-# Assign Allowed Regions Policy to subscription
-resource "azurerm_subscription_policy_assignment" "allowed_regions_assignment" {
+# Assign Allowed Regions Policy to Dev Management Group
+resource "azurerm_management_group_policy_assignment" "allowed_regions_assignment" {
   name                 = "allowed-regions-assignment"
-  subscription_id      = data.azurerm_subscription.current.id
+  management_group_id  = data.azurerm_management_group.dev.id
   policy_definition_id = azurerm_policy_definition.allowed_regions.id
 }
