@@ -1,7 +1,9 @@
-data "azurerm_subscription" "current" {}
+data "azurerm_management_group" "target" {
+  name = var.management_group_name
+}
 
 resource "azurerm_role_assignment" "reader" {
-  scope                = data.azurerm_subscription.current.id
+  scope                = data.azurerm_management_group.target.id
   role_definition_name = "Reader"
-  principal_id         = "4b62d1e3-0eb3-48d6-b7dd-c8be504e7275"
+  principal_id         = var.principal_id
 }
