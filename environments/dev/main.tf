@@ -43,3 +43,11 @@ module "networking" {
 
   depends_on = [module.rg]
 }
+
+module "monitoring" {
+  source = "../../modules/monitoring"
+
+  location = "Central India"
+
+  depends_on = [module.rg]
+}
