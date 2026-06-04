@@ -31,3 +31,11 @@ module "rbac" {
 
   depends_on = [module.rg]
 }
+
+module "networking" {
+  source = "../../modules/networking"
+
+  location = "Central India"
+
+  depends_on = [module.rg]
+}
