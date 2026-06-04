@@ -57,7 +57,7 @@ resource "azurerm_management_group_policy_assignment" "costcenter_assignment" {
 
 # Assign Allowed Regions Policy to Platform Management Group
 resource "azurerm_management_group_policy_assignment" "allowed_regions_assignment" {
-  name                 = "allowed-regions-assignment"
+  name                 = "allowed-regions"
   management_group_id  = data.azurerm_management_group.platform.id
   policy_definition_id = azurerm_policy_definition.allowed_regions.id
 }
