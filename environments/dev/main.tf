@@ -29,6 +29,10 @@ module "locks" {
 module "rbac" {
   source = "../../modules/rbac"
 
+  management_group_name = "dev-mg"
+
+  principal_id = "4b62d1e3-0eb3-48d6-b7dd-c8be504e7275"
+
   depends_on = [module.rg]
 }
 
