@@ -18,11 +18,7 @@ client = OpenAI(api_key=api_key)
 # ==========================================
 
 excel_file = "scripts/input/cost-report.xlsx"
-
-# Specify the correct sheet name
 df = pd.read_excel(excel_file, sheet_name="Data", header=0)
-
-# Clean up column names
 df.columns = df.columns.str.strip()
 
 print("\n===== COST REPORT =====\n")
@@ -55,8 +51,9 @@ for service, cost in service_summary.items():
 
 summary_text += f"\nMonthly Total: ₹{total_cost}"
 
+# Use UTF‑8 encoding for print output
 print("\n===== COST SUMMARY =====\n")
-print(summary_text)
+print(summary_text.encode("utf-8", errors="ignore").decode("utf-8"))
 
 # ==========================================
 # AI PROMPT
@@ -100,12 +97,13 @@ report = response.choices[0].message.content
 os.makedirs("scripts/output", exist_ok=True)
 report_file = "scripts/output/ai-finops-report.txt"
 
+# Save with UTF‑8 encoding to handle ₹ and other symbols
 with open(report_file, "w", encoding="utf-8") as f:
     f.write(report)
 
 print("\n===================================")
 print("AI FINOPS ADVISOR REPORT")
 print("===================================")
-print(report)
+print(report.encode("utf-8", errors="ignore").decode("utf-8"))
 print("===================================")
 print(f"\nReport saved to {report_file}")
