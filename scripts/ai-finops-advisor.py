@@ -18,9 +18,11 @@ client = OpenAI(api_key=api_key)
 # ==========================================
 
 excel_file = "scripts/input/cost-report.xlsx"
-df = pd.read_excel(excel_file)
 
-# Clean up column names to remove hidden spaces or BOM characters
+# Specify the correct sheet name
+df = pd.read_excel(excel_file, sheet_name="Data", header=0)
+
+# Clean up column names
 df.columns = df.columns.str.strip()
 
 print("\n===== COST REPORT =====\n")
