@@ -20,8 +20,20 @@ client = OpenAI(api_key=api_key)
 excel_file = "scripts/input/cost-report.xlsx"
 df = pd.read_excel(excel_file)
 
+# Clean up column names to remove hidden spaces or BOM characters
+df.columns = df.columns.str.strip()
+
 print("\n===== COST REPORT =====\n")
 print(df)
+
+# ==========================================
+# VALIDATE REQUIRED COLUMNS
+# ==========================================
+
+required_cols = {"Service", "Cost"}
+missing = required_cols - set(df.columns)
+if missing:
+    raise ValueError(f"Missing columns in Excel file: {missing}")
 
 # ==========================================
 # SUMMARIZE COSTS
@@ -36,7 +48,6 @@ service_summary = (
 total_cost = service_summary.sum()
 
 summary_text = ""
-
 for service, cost in service_summary.items():
     summary_text += f"{service}: ₹{cost}\n"
 
@@ -74,12 +85,7 @@ Keep the response practical and concise.
 
 response = client.chat.completions.create(
     model="gpt-4.1-mini",
-    messages=[
-        {
-            "role": "user",
-            "content": prompt
-        }
-    ],
+    messages=[{"role": "user", "content": prompt}],
     temperature=0.3
 )
 
