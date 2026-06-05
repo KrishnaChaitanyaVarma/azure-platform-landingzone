@@ -47,13 +47,12 @@ total_cost = service_summary.sum()
 
 summary_text = ""
 for service, cost in service_summary.items():
-    summary_text += f"{service}: ₹{cost}\n"
+    summary_text += f"{service}: {cost}\n"
 
-summary_text += f"\nMonthly Total: ₹{total_cost}"
+summary_text += f"\nMonthly Total: {total_cost}"
 
-# Use UTF‑8 encoding for print output
 print("\n===== COST SUMMARY =====\n")
-print(summary_text.encode("utf-8", errors="ignore").decode("utf-8"))
+print(summary_text)
 
 # ==========================================
 # AI PROMPT
@@ -97,13 +96,12 @@ report = response.choices[0].message.content
 os.makedirs("scripts/output", exist_ok=True)
 report_file = "scripts/output/ai-finops-report.txt"
 
-# Save with UTF‑8 encoding to handle ₹ and other symbols
 with open(report_file, "w", encoding="utf-8") as f:
     f.write(report)
 
 print("\n===================================")
 print("AI FINOPS ADVISOR REPORT")
 print("===================================")
-print(report.encode("utf-8", errors="ignore").decode("utf-8"))
+print(report)
 print("===================================")
 print(f"\nReport saved to {report_file}")
