@@ -1,7 +1,10 @@
-trigger: none
+trigger: none   # prevents automatic runs
 
 pool:
-  name: Default
+  name: Default   # your self-hosted agent pool
+
+variables:
+- group: AI-FinOps   # links the variable group containing OPENAI_API_KEY
 
 stages:
 - stage: AIFinOps
@@ -20,9 +23,8 @@ stages:
       displayName: 'Check Python Version'
 
     - script: |
-        pip install pandas
-        pip install openai
-        pip install openpyxl
+        python -m pip install --upgrade pip
+        python -m pip install pandas openai openpyxl
       displayName: 'Install Dependencies'
 
     - script: |
