@@ -3,7 +3,7 @@ import pandas as pd
 from openai import OpenAI
 
 # ==========================================
-# READ OPENAI API KEY
+# READ OPENAI API KE
 # ==========================================
 
 api_key = os.getenv("OPENAI_API_KEY")
