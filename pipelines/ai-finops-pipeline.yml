@@ -1,0 +1,52 @@
+trigger: none
+
+pool:
+name: Default
+
+stages:
+
+* stage: AIFinOps
+  displayName: 'AI FinOps Advisor'
+
+  jobs:
+
+  * job: AnalyzeCosts
+    displayName: 'Analyze Azure Costs'
+
+    steps:
+
+    * checkout: self
+      clean: true
+
+    * script: |
+      python --version
+      displayName: 'Check Python Version'
+
+    * script: |
+      pip install pandas
+      pip install openai
+      pip install openpyxl
+      displayName: 'Install Dependencies'
+
+    * script: |
+      dir scripts
+      dir scripts\input
+      displayName: 'Verify Files'
+
+    * script: |
+      python scripts/ai-finops-advisor.py
+      displayName: 'Run AI FinOps Advisor'
+      env:
+      OPENAI_API_KEY: $(OPENAI_API_KEY)
+
+    * powershell: |
+      Write-Host ""
+      Write-Host "===== GENERATED REPORT ====="
+
+      if (Test-Path "scripts\output\ai-finops-report.txt") {
+      Get-Content "scripts\output\ai-finops-report.txt"
+      }
+      else {
+      Write-Error "AI report not found."
+      }
+      displayName: 'Display AI Report'
