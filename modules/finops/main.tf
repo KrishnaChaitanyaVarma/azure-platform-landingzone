@@ -19,7 +19,7 @@ resource "azurerm_consumption_budget_subscription" "monthly_budget" {
     threshold_type = "Actual"
 
     contact_emails = [
-      "cvarma142@gmail.com"
+      var.budget_contact_email
     ]
   }
 }
