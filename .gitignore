@@ -1,20 +1,32 @@
 # Terraform
 .terraform/
+
+# Terraform state
 *.tfstate
 *.tfstate.*
-*.tfvars
-*.tfvars.json
+terraform.tfstate
+terraform.tfstate.*
+
+# Terraform plans
+*.tfplan
+tfplan
+plan
+plan.out
+
+# Terraform crash logs
 crash.log
 crash.*.log
 
-# Terraform lock file
-# Keep this committed if you are using it for provider version locking.
-# .terraform.lock.hcl
+# Variable files containing secrets
+*.tfvars
+*.tfvars.json
 
-# IDE / Editor
-.vscode/
-.idea/
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
 
-# OS files
-.DS_Store
-Thumbs.db
+# Terraform CLI configuration
+.terraformrc
+terraform.rc
