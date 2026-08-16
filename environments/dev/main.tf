@@ -1,5 +1,6 @@
 module "finops" {
   source = "../../modules/finops"
+  budget_contact_email = var.budget_contact_email
 }
 
 module "policies" {
